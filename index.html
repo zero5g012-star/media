@@ -1,251 +1,204 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Media Pembelajaran: Teks Berita — SMP</title>
-  <meta name="description" content="Media pembelajaran interaktif SMP: Bahasa Indonesia - Materi Teks Berita. Oleh Putri Hidayanti Nasution." />
-  <style>
-    :root{
-      --bg:#f3f6ff;
-      --card:#ffffff;
-      --muted:#555;
-      --text:#000000;
-      --accent:#2a73ff;
-      --accent-2:#7bc4ff;
-      --shadow: 0 10px 25px rgba(0,0,0,0.12);
-      font-family: 'Times New Roman', serif;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      background: linear-gradient(180deg,#e9f1ff 0%, #fdfdff 100%);
-      color:var(--text);
-      line-height:1.5;
-      padding:20px;
-    }
-    p{margin-top:4px;margin-bottom:6px;text-align:justify;}
-    h2{margin-bottom:4px;}
-    ul, ol{margin-top:4px;margin-bottom:6px;}
-    .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:20px}
-    @media(max-width:980px){.wrap{grid-template-columns:1fr; padding:12px}}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{
-      width:64px;height:64px;border-radius:12px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1.4rem;
-      box-shadow:var(--shadow);
-    }
-    h1{font-size:1.5rem;margin:0}
-    .sub{color:var(--muted);font-size:0.95rem}
-    .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.04)}
-    .muted{color:var(--muted);font-size:0.95rem}
-    .content{font-size:1rem;color:var(--text)}
-    .video-wrap{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.08)}
-    .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-    .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(13,40,46,0.18)}
-    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.1);color:var(--accent);box-shadow:none}
-    textarea{width:100%;min-height:100px;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.1);background:#f8faff;color:var(--text)}
-    .correct{color:green;font-weight:bold;}
-    .incorrect{color:red;font-weight:bold;}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Media Pembelajaran Teks Berita</title>
+<style>
+  body{
+    font-family:'Times New Roman',serif;
+    margin:0;
+    padding:20px;
+    background:#eef4ff;
+  }
+  .hidden{display:none;}
+  .header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+  }
+  .icon{
+    width:60px;
+    height:60px;
+    background:linear-gradient(135deg,#3b7bff,#7bc4ff);
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-weight:bold;
+    font-size:24px;
+  }
+  h1{margin:0;font-size:28px;} .subtitle{margin-top:4px;color:#555;}
+  .card{background:white;padding:22px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,0.12);max-width:700px;margin:auto;}
+  input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin-bottom:15px;font-size:16px;}
+  .btn-main{padding:12px 16px;background:linear-gradient(90deg,#3b7bff,#7bc4ff);color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:bold;width:100%;font-size:16px;}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px;}
+  .btn{background:white;padding:18px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);text-align:center;cursor:pointer;font-weight:600;transition:0.2s;text-decoration:none;color:black;display:block;}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.15);} 
+  .backbtn{margin-top:20px;padding:12px 16px;background:#444;color:#fff;border:none;border-radius:10px;cursor:pointer;width:100%;}
+</style>
 </head>
 <body>
-  <header class="wrap" style="grid-template-columns:1fr; margin-bottom:8px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <div class="brand">
-        <div class="logo">BI</div>
-        <div>
-          <h1>Media Pembelajaran: Teks Berita — SMP</h1>
-          <div class="sub">Bahasa Indonesia • Oleh: Putri Hidayanti Nasution</div>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <main class="wrap">
-    <section>
-      <div class="card content">
-        <h2>1. Pengertian Teks Berita</h2>
-        <p>Berita adalah cerita atau keterangan mengenai kejadian atau peristiwa yang hangat, laporan, dan kabar. Menurut Arizal, Mardiati, dan Jumiatik (2021) teks berita adalah tulisan yang berisi informasi faktual, bukan pendapat, mengenai suatu kejadian atau peristiwa terkini yang akurat, menarik, dan memiliki nilai penting bagi masyarakat luas.</p>
+<!-- ================= HEADER ================= -->
+<div class="header">
+  <div class="icon">BI</div>
+  <div>
+    <h1>Media Pembelajaran: Teks Berita — SMP</h1>
+    <div class="subtitle">Bahasa Indonesia • Oleh: Putri Hidayanti Nasution</div>
+  </div>
+</div>
 
-        <h2>2. Ciri-Ciri Teks Berita</h2>
-        <ul>
-          <li><b>Faktual:</b> berisi kejadian nyata.</li>
-          <li><b>Aktual:</b> sedang terjadi dan baru.</li>
-          <li><b>Menarik:</b> disampaikan dengan cara yang berbeda.</li>
-          <li><b>Berpengaruh:</b> memiliki dampak bagi masyarakat.</li>
-          <li><b>Ada waktu dan kronologi:</b> mencantumkan urutan kejadian.</li>
-          <li><b>Objektif:</b> tanpa opini pribadi.</li>
-          <li><b>Bahasa baku dan mudah dipahami.</b></li>
-        </ul>
+<!-- ================= BIODATA ================= -->
+<div id="page-biodata" class="card">
+  <h2>Isi Biodata Anda</h2>
+  <p>Sebelum memulai pembelajaran, silakan isi biodata Anda terlebih dahulu.</p>
 
-        <h2>3. Struktur Teks Berita</h2>
-        <ul>
-          <li><b>Kepala berita:</b> judul utama berita.</li>
-          <li><b>Teras berita:</b> paragraf pembuka berisi ringkasan penting.</li>
-          <li><b>Tubuh berita:</b> bagian isi yang menjelaskan secara rinci.</li>
-          <li><b>Kaki berita:</b> paragraf penutup berisi kesimpulan atau penegasan kembali isi berita.</li>
-        </ul>
+  <label>Nama Lengkap:</label>
+  <input type="text" id="nama" />
 
-        <h2>4. Unsur 5W + 1H</h2>
-        <ul>
-          <li><b>What (apa):</b> peristiwa yang diberitakan.</li>
-          <li><b>Who (siapa):</b> pelaku yang terlibat.</li>
-          <li><b>Where (di mana):</b> lokasi kejadian.</li>
-          <li><b>When (kapan):</b> waktu peristiwa terjadi.</li>
-          <li><b>Why (mengapa):</b> alasan terjadinya peristiwa.</li>
-          <li><b>How (bagaimana):</b> proses atau cara terjadinya peristiwa.</li>
-        </ul>
+  <label>Kelas:</label>
+  <input type="text" id="kelas" />
 
-        <h2>5. Contoh Teks Berita</h2>
-        <p><b>Judul:</b> Kemenkes Izinkan Vaksinasi Dosis Keempat untuk Lansia di Indonesia</p>
+  <label>Sekolah:</label>
+  <input type="text" id="sekolah" />
 
-        <p><b>Kepala Berita (Teras Berita)</b><br>
-        Kementerian Kesehatan Republik Indonesia resmi memberikan izin vaksinasi dosis keempat atau booster kedua untuk warga berusia di atas 60 tahun di seluruh wilayah Indonesia mulai November 2025. Kebijakan ini diambil sebagai upaya meningkatkan perlindungan terhadap varian COVID-19 terbaru.</p>
+  <button class="btn-main" onclick="mulai()">Mulai Pembelajaran</button>
+</div>
 
-        <p><b>Tubuh Berita</b><br>
-        (What) Kebijakan vaksinasi dosis keempat ini ditujukan untuk melindungi kelompok lansia yang rentan terhadap penularan virus COVID-19.<br>
-        (Where) Program vaksinasi akan dilaksanakan di fasilitas kesehatan pemerintah dan swasta di seluruh Indonesia.<br>
-        (When) Program ini dimulai efektif sejak awal November 2025.<br>
-        (Who) Menteri Kesehatan, Dr. Rini Handayani, menyampaikan keputusan ini dalam konferensi pers di Jakarta.<br>
-        (Why) Langkah ini diambil mengingat masih adanya kasus COVID-19 yang terjadi di kalangan lansia meskipun telah menerima booster pertama.<br>
-        (How) Vaksin dosis keempat akan diberikan dengan tetap menerapkan protokol kesehatan ketat dan menggunakan vaksin yang telah disetujui BPOM.</p>
+<!-- ================= MENU ================= -->
+<div id="page-menu" class="hidden">
+  <div class="card" style="margin-bottom:20px; background:linear-gradient(135deg,#ffffff,#f3f7ff); border-left:6px solid #3b7bff;">
+    <h2 style="color:#2b55d4; margin-top:0;">🎯 Tujuan Pembelajaran</h2>
+    <ul style="line-height:1.6; padding-left:20px;">
+      <li>Siswa dapat mengetahui pengertian teks berita.</li>
+      <li>Siswa dapat memahami ciri-ciri teks berita.</li>
+      <li>Siswa dapat memahami struktur teks berita dan menentukan unsur 5W+1H.</li>
+    </ul>
 
-        <p><b>Kaki Berita</b><br>
-        Menteri Kesehatan juga mengimbau masyarakat untuk tetap waspada dan disiplin menjalankan protokol kesehatan, meskipun vaksinasi dosis tambahan telah dilaksanakan. Pemerintah akan terus memantau perkembangan situasi pandemi dan melakukan penyesuaian kebijakan sesuai kebutuhan.</p>
+    <h2 style="color:#2b55d4; margin-top:25px;">🏆 Capaian Pembelajaran</h2>
+    <ul style="line-height:1.6; padding-left:20px;">
+      <li>Mampu memahami pengertian teks berita.</li>
+      <li>Mampu memahami ciri-ciri teks berita.</li>
+      <li>Mampu memahami struktur teks berita.</li>
+      <li>Mampu menentukan unsur 5W+1H dalam teks berita.</li>
+    </ul>
+  </div>
 
-        <h2>Video Pembelajaran</h2>
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/RyxHHm0yKPc" 
-                  title="Video Pembelajaran: Teks Berita" 
-                  allowfullscreen="allowfullscreen"
-                  mozallowfullscreen="mozallowfullscreen" 
-                  msallowfullscreen="msallowfullscreen" 
-                  oallowfullscreen="oallowfullscreen" 
-                  webkitallowfullscreen="webkitallowfullscreen"></iframe>
-        </div>
+  <div class="menu-grid">
+    <div class="btn" onclick="show('materi')">Materi</div>
+    <div class="btn" onclick="show('video')">Video</div>
+    <div class="btn" onclick="show('soal')">Soal</div>
+    <div class="btn" onclick="show('game')">Game Kuis</div>
+  </div>
+</div>
 
-        <h2>Soal Esai: 5W + 1H dari Berita di Atas</h2>
-        <p>Tulislah 5W+1H dari berita di atas:</p>
-        <textarea placeholder="Jawab di sini..."></textarea>
-      </div>
+<!-- ================= MATERI (GABUNGAN) ================= -->
+<div id="page-materi" class="hidden card">
+  <h2>Materi: Teks Berita</h2>
 
-    <!-- Game Kuis -->
-    <div class="card" id="quiz-card">
-      <h3>🎯 Game Kuis Teks Berita</h3>
-      <p>Jawablah 5 soal berikut sebelum waktu habis! Waktu: <b id="timer">30</b> detik.</p>
-      <button class="btn" id="startBtn">Mulai Game Kuis</button>
-      <button class="btn ghost" id="resetBtn" style="display:none;">Ulangi</button>
+  <h3>1. Pengertian Teks Berita</h3>
+  <p style="line-height:1.7; text-align:justify;">
+    Berita adalah cerita atau keterangan mengenai kejadian atau peristiwa yang hangat,
+    laporan, dan kabar. Menurut <b>Arizal, Mardiati, dan Jumiatik (2021)</b>, teks berita adalah
+    tulisan yang berisi informasi faktual, bukan pendapat, mengenai suatu kejadian atau peristiwa
+    terkini yang akurat, menarik, dan memiliki nilai penting bagi masyarakat luas.
+  </p>
 
-      <form id="quizForm" style="display:none; margin-top:15px;">
-        <ol>
-          <li id="q1">Apa pengertian teks berita?<br>
-            <label><input type="radio" name="q1" value="0"> Cerita rekaan tentang masa depan.</label><br>
-            <label><input type="radio" name="q1" value="1"> Tulisan berisi informasi faktual tentang peristiwa.</label><br>
-            <label><input type="radio" name="q1" value="0"> Cerita hiburan yang bersifat lucu.</label>
-          </li><br>
+  <h3>2. Ciri-Ciri Teks Berita</h3>
+  <ul style="line-height:1.8; padding-left:22px; text-align:justify;">
+    <li><b>Faktual</b> – Berisi kejadian nyata.</li>
+    <li><b>Aktual</b> – Sedang terjadi dan baru.</li>
+    <li><b>Menarik</b> – Disampaikan dengan cara yang berbeda.</li>
+    <li><b>Berpengaruh</b> – Memiliki dampak bagi masyarakat.</li>
+    <li><b>Ada waktu dan kronologi</b> – Mencantumkan urutan kejadian.</li>
+    <li><b>Objektif</b> – Tanpa opini pribadi.</li>
+    <li><b>Bahasa baku dan mudah dipahami</b>.</li>
+  </ul>
 
-          <li id="q2">Ciri utama teks berita adalah ...<br>
-            <label><input type="radio" name="q2" value="1"> Faktual dan aktual.</label><br>
-            <label><input type="radio" name="q2" value="0"> Imajinatif dan subjektif.</label><br>
-            <label><input type="radio" name="q2" value="0"> Mengandung pendapat pribadi.</label>
-          </li><br>
+  <h3>3. Struktur Teks Berita</h3>
+  <ul style="line-height:1.8; padding-left:22px; text-align:justify;">
+    <li><b>Kepala Berita</b> – Judul utama berita.</li>
+    <li><b>Teras Berita</b> – Paragraf pembuka berisi ringkasan penting.</li>
+    <li><b>Tubuh Berita</b> – Bagian isi yang menjelaskan secara rinci.</li>
+    <li><b>Kaki Berita</b> – Paragraf penutup berisi kesimpulan atau penegasan kembali isi berita.</li>
+  </ul>
 
-          <li id="q3">Bagian teks berita yang berisi kesimpulan disebut ...<br>
-            <label><input type="radio" name="q3" value="0"> Kepala berita.</label><br>
-            <label><input type="radio" name="q3" value="1"> Kaki berita.</label><br>
-            <label><input type="radio" name="q3" value="0"> Teras berita.</label>
-          </li><br>
+  <h3>4. Unsur 5W + 1H</h3>
+  <ul style="line-height:1.8; padding-left:22px; text-align:justify;">
+    <li><b>What</b> – Apa peristiwa yang diberitakan.</li>
+    <li><b>Who</b> – Siapa pelaku yang terlibat.</li>
+    <li><b>Where</b> – Di mana lokasi kejadian.</li>
+    <li><b>When</b> – Kapan peristiwa terjadi.</li>
+    <li><b>Why</b> – Mengapa peristiwa tersebut terjadi.</li>
+    <li><b>How</b> – Bagaimana proses terjadinya.</li>
+  </ul>
 
-          <li id="q4">Unsur berita yang menjawab pertanyaan “di mana” adalah ...<br>
-            <label><input type="radio" name="q4" value="1"> Where.</label><br>
-            <label><input type="radio" name="q4" value="0"> What.</label><br>
-            <label><input type="radio" name="q4" value="0"> Why.</label>
-          </li><br>
+  <h3>5. Contoh Teks Berita</h3>
+  <div style="line-height:1.7; text-align:justify; background:#f7f9ff; padding:15px; border-radius:10px;">
+    <b>Judul:</b> Kemenkes Izinkan Vaksinasi Dosis Keempat untuk Lansia di Indonesia<br><br>
 
-          <li id="q5">Teks berita disusun dengan memperhatikan ...<br>
-            <label><input type="radio" name="q5" value="1"> Unsur 5W + 1H.</label><br>
-            <label><input type="radio" name="q5" value="0"> Unsur 3P.</label><br>
-            <label><input type="radio" name="q5" value="0"> Unsur cerita fiksi.</label>
-          </li>
-        </ol>
-        <button type="button" class="btn" id="submitBtn">Kirim Jawaban</button>
-      </form>
+    <b>Kepala Berita / Teras Berita</b><br>
+    Kementerian Kesehatan Republik Indonesia resmi memberikan izin vaksinasi dosis keempat atau booster kedua untuk warga berusia di atas 60 tahun mulai November 2025 guna melindungi dari varian COVID-19 terbaru.<br><br>
 
-      <div id="result" style="margin-top:12px;font-weight:bold;"></div>
-    </div>
-    </section>
-  </main>
+    <b>Tubuh Berita</b><br>
+    <b>(What)</b> Kebijakan ini ditujukan untuk melindungi lansia yang rentan.<br>
+    <b>(Where)</b> Dilaksanakan di fasilitas kesehatan seluruh Indonesia.<br>
+    <b>(When)</b> Dimulai sejak awal November 2025.<br>
+    <b>(Who)</b> Disampaikan oleh Menteri Kesehatan, Dr. Rini Handayani.<br>
+    <b>(Why)</b> Karena masih adanya kasus COVID-19 pada lansia meski telah menerima booster pertama.<br>
+    <b>(How)</b> Dengan protokol ketat dan vaksin yang disetujui BPOM.<br><br>
 
-  <script>
-  // === Game Kuis ===
-  const startBtn = document.getElementById('startBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const quizForm = document.getElementById('quizForm');
-  const submitBtn = document.getElementById('submitBtn');
-  const resultDiv = document.getElementById('result');
-  const timerEl = document.getElementById('timer');
-  let timeLeft = 30;
-  let timer;
-  let started = false;
+    <b>Kaki Berita</b><br>
+    Pemerintah mengimbau masyarakat tetap waspada dan mematuhi protokol kesehatan.
+  </div>
 
-  startBtn.addEventListener('click', startGame);
-  resetBtn.addEventListener('click', resetGame);
-  submitBtn.addEventListener('click', checkAnswers);
+  <button class="backbtn" onclick="backMenu()">⬅ Kembali ke Menu</button>
+</div>
 
-  function startGame(){
-    if(started) return;
-    started = true;
-    quizForm.style.display='block';
-    startBtn.style.display='none';
-    resetBtn.style.display='inline-block';
-    resultDiv.textContent='';
-    timeLeft = 30;
-    timerEl.textContent=timeLeft;
-    timer=setInterval(()=>{
-      timeLeft--;
-      timerEl.textContent=timeLeft;
-      if(timeLeft<=0){
-        clearInterval(timer);
-        checkAnswers(true);
-      }
-    },1000);
-  }
+<!-- ================= HALAMAN LAIN ================= -->
+<div id="page-video" class="hidden card">
+  <h2>Video Pembelajaran</h2>
+  <p>Silakan tonton video pembelajaran berikut:</p>
 
-  function resetGame(){
-    clearInterval(timer);
-    started=false;
-    timeLeft=30;
-    timerEl.textContent=timeLeft;
-    quizForm.style.display='none';
-    startBtn.style.display='inline-block';
-    resetBtn.style.display='none';
-    resultDiv.textContent='';
-    quizForm.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
-    quizForm.querySelectorAll('.feedback').forEach(f=>f.remove());
-  }
+  <div style="position:relative;padding-top:56.25%;margin-bottom:20px;">
+    <iframe src="https://drive.google.com/file/d/1glpspmgbn4sS-a3xNlNK8J4Tz6IV3LvU/preview" 
+      style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" 
+      allow="autoplay"></iframe>
+  </div>
 
-  function checkAnswers(auto=false){
-    clearInterval(timer);
-    const answers=[1,1,1,1,1];
-    let benar=0;
-    for(let i=1;i<=5;i++){
-      const q=document.getElementById('q'+i);
-      const pilih=quizForm.querySelector('input[name="q'+i+'"]:checked');
-      const val=pilih?parseInt(pilih.value):0;
-      q.querySelectorAll('.feedback').forEach(f=>f.remove());
-      const fb=document.createElement('div');
-      fb.className='feedback';
-      if(val===1){fb.innerHTML='<span class="correct">✅ Benar</span>';benar++;}
-      else{fb.innerHTML='<span class="incorrect">❌ Salah</span>';}
-      q.appendChild(fb);
-    }
-    const skor=benar*20;
-    resultDiv.innerHTML=auto?`⏰ Waktu habis! Skor kamu: ${skor}/100`:`Skor kamu: ${skor}/100`;
-  }
-  </script>
+  <button class="backbtn" onclick="backMenu()">Kembali</button>
+</div>
+
+<div id="page-soal" class="hidden card">
+  <h2>Soal Teks Berita</h2>
+  <p>(Soal akan dimasukkan)</p>
+  <button class="backbtn" onclick="backMenu()">Kembali</button>
+</div>
+
+<div id="page-game" class="hidden card">
+  <h2>Game Kuis</h2>
+  <p>(Game kuis akan dimasukkan)</p>
+  <button class="backbtn" onclick="backMenu()">Kembali</button>
+</div>
+
+<script>
+function hideAll(){
+  document.querySelectorAll('[id^="page-"]').forEach(p=>p.classList.add('hidden'));
+}
+function mulai(){
+  const n=document.getElementById('nama').value.trim();
+  const k=document.getElementById('kelas').value.trim();
+  const s=document.getElementById('sekolah').value.trim();
+  if(!n||!k||!s){alert('Harap isi semua biodata sebelum lanjut!');return;}
+  hideAll();
+  document.getElementById('page-menu').classList.remove('hidden');
+}
+function show(page){ hideAll(); document.getElementById('page-'+page).classList.remove('hidden'); }
+function backMenu(){ hideAll(); document.getElementById('page-menu').classList.remove('hidden'); }
+</script>
+
 </body>
 </html>
